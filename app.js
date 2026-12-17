@@ -7,7 +7,8 @@
   'use strict';
 
   /* ---------------- constants ---------------- */
-  var GUMROAD_URL = '#GUMROAD_LINK'; // owner: replace with the real Gumroad product URL
+  var GUMROAD_URL = 'https://wnstn37.gumroad.com/l/cleanquote-pro'; // CleanQuote Pro $14.99
+  var GUMROAD_SETUP_URL = 'https://wnstn37.gumroad.com/l/cleanquote-pro-setup'; // Done-For-You Setup $149
 
   var DEFAULT_RATES = {
     baseFee: 35,

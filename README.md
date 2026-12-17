@@ -97,14 +97,11 @@ Pro license keys are issued through Gumroad after purchase: your key (`CQP-XXXX-
 
 ## Branding & Gumroad wiring
 
-1. Replace every `#GUMROAD_LINK` with your Gumroad product URL:
-   ```bash
-   # macOS
-   grep -rl '#GUMROAD_LINK' . | xargs sed -i '' 's|#GUMROAD_LINK|https://yourname.gumroad.com/l/cleanquote-pro|g'
-   # Linux
-   grep -rl '#GUMROAD_LINK' . | xargs sed -i 's|#GUMROAD_LINK|https://yourname.gumroad.com/l/cleanquote-pro|g'
-   ```
-   (The same constant also exists as `GUMROAD_URL` at the top of `app.js` if you prefer one place.)
+1. The live Gumroad links are already wired in (v1.0.1):
+   - Pro ($14.99) — `https://wnstn37.gumroad.com/l/cleanquote-pro`
+   - Done-For-You Setup ($149) — `https://wnstn37.gumroad.com/l/cleanquote-pro-setup`
+
+   The $14.99 buttons open the upgrade sheet, whose “Buy on Gumroad” link uses the Pro URL; the two $149 links point at the setup product. Both constants sit at the top of `app.js` (`GUMROAD_URL`, `GUMROAD_SETUP_URL`) and the same URLs appear in `index.html`.
 2. On Gumroad, create two products: **CleanQuote Pro — $14.99** and **CleanQuote Pro + Done-For-You Setup — $149**. Copy is in `LAUNCH_COPY.md`.
 3. Deliver the app as either (a) the deployed URL plus a license key in the receipt note, or (b) the zip of this folder plus the key. The key is what unlocks Pro.
 4. Optional: Gumroad can generate a unique license key per sale. Because the app checks a checksum offline, either hand out one shared key per product tier, or use Gumroad's key as the *proof* and keep the app key fixed — simplest is a single `CQP-…` key per tier, rotated every few months.
