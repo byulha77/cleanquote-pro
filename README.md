@@ -1,0 +1,186 @@
+# CleanQuote Pro
+
+**Instant, accurate cleaning quotes for solo house cleaners, maid services and Airbnb turnover cleaners — with branded PDF invoices and a simple client CRM. 100% offline, no account, no subscription.**
+
+A mobile-first PWA. Open it on a phone, price a job in about 20 seconds, tap **Copy text quote**, and paste it straight into a text message to the homeowner.
+
+---
+
+## What's in this folder
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole app shell (4 tabs: Quote, Invoice, Clients, Settings) |
+| `styles.css` | Design system — slate/emerald/white, big tap targets, print stylesheet |
+| `app.js` | Pricing engine, quote/invoice rendering, CRM, license check, backup |
+| `db.js` | Storage layer — IndexedDB first, `localStorage` fallback |
+| `manifest.json` | PWA manifest (installable, standalone, theme color) |
+| `sw.js` | Service worker — offline caching of the app shell |
+| `icon-192.png`, `icon-512.png` | App icons (also used as maskable icon) |
+| `icon-180.png` | Apple touch icon (extra, used for “Add to Home Screen” on iOS) |
+| `mockups/` | Marketing screenshots + a sample printed invoice PDF |
+| `LAUNCH_COPY.md` | Gumroad, Etsy and Reddit/Facebook copy, ready to paste |
+
+There is **no build step and no dependency**. It is static HTML/CSS/JS.
+
+---
+
+## Run it
+
+```bash
+# any static server works
+cd cleanquote-pro
+python3 -m http.server 8000
+# → http://localhost:8000
+```
+
+Opening `index.html` directly with `file://` also works, except the service worker (offline install) — that needs `http(s)://`.
+
+### Deploy free (HTTPS is required for install + service worker)
+
+Any of these gives you a free HTTPS URL in under two minutes:
+
+- **Netlify Drop** — drag the `cleanquote-pro` folder onto https://app.netlify.com/drop
+- **Cloudflare Pages** — "Upload assets", drop the folder
+- **GitHub Pages** — push the folder to a repo, Settings → Pages → deploy from branch
+- **Vercel** — `vercel` CLI, no framework preset
+
+After deploying, open the URL on an iPhone (Safari → Share → Add to Home Screen) and on Android (Chrome → ⋮ → Install app). Both then launch full-screen and work with no signal.
+
+---
+
+## How the pricing engine works
+
+All amounts are whole dollars, rounded per line, so the itemized quote always adds up exactly. Order of operations:
+
+1. **Base**
+   `baseFee + bedrooms × perBedroom + bathrooms × perBathroom + sqft × perSqft`
+   Defaults: `$35 + $15/bed + $20/bath + $0.05/sq ft`
+   → 3 bed / 2 bath / 1,800 sq ft = **$210**
+2. **Service multiplier**
+   Standard ×1.00 · Airbnb turnover ×1.15 · Deep ×1.35 · Move-in/out ×1.55
+3. **Condition multiplier**
+   Light ×0.90 · Average ×1.00 · Heavy ×1.20
+4. **Minimum job price** — the service line never goes below `minimum job` (default $99)
+5. **Add-ons** — flat dollars: inside fridge $35, inside oven $35, interior windows $45, laundry $30, pet hair $25, baseboards & blinds $40
+6. **Frequency discount** — applied to subtotal (services + add-ons): weekly −15%, bi-weekly −10%, monthly −5%, one-time 0
+7. **Estimate** — `hours = (1.2 + 0.45·bed + 0.55·bath + 0.6·sqft/1000) × service × condition`, and an **effective $/hr** line so the owner can sanity-check the price against their hourly target
+
+Every rate in step 1 and 4 is editable on the Quote tab (**Your pricing**). Add-on prices are editable in **Settings → Add-on prices**. Nothing is hard-coded to a market: the defaults are a US average starting point.
+
+Worked example (used in the mockups): deep clean, 3 bed / 2 bath / 1,850 sq ft, average condition, fridge + oven + pet hair, bi-weekly.
+`base 212.50 → ×1.35 = 287`, `+ add-ons 95 = 382`, `−10% = −38` → **$344 per visit**, about 6.4 hours, $53.75/hr.
+
+---
+
+## Free vs Pro
+
+| | Free | Pro ($14.99 one-time) |
+| --- | --- | --- |
+| Instant quote calculator, all inputs | ✅ | ✅ |
+| Itemized quote card + Copy text quote | ✅ | ✅ |
+| Editable rates and add-on prices | ✅ | ✅ |
+| Branded PDF invoice / estimate + Print / Save PDF | 🔒 | ✅ |
+| Client CRM — gate codes, pet notes, job history, Draft/Sent/Paid | 🔒 | ✅ |
+| Logo upload, payment instructions, invoice numbers, tax, due dates | 🔒 | ✅ |
+| JSON backup & restore | ✅ (your data) | ✅ |
+
+Free mode shows the locked tabs with a short benefit list and a **Buy on Gumroad** button — the calculator itself is never blocked, so the free tool is genuinely useful and shareable.
+
+### License keys
+
+- Format: `CQP-XXXX-XXXX-XXXX` (alphabet excludes `I O 0 1`).
+- The last 4 characters are a checksum of the first 8, verified offline (no server, works on a plane).
+- `TRIAL-DEMO` is a documented demo key that unlocks everything in demo mode (badge shows “Pro (demo)”).
+- `https://yoursite/?demo=pro` unlocks Pro for that page load only, nothing saved. Use it for demos and screenshots.
+
+Mint keys (this is the same algorithm as `checkChars()` in `app.js`):
+
+```python
+ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+def check(i):
+    c1 = (i[0]*3 + i[2]*5 + i[4]*7 + i[6]*11) % 32
+    c2 = (i[1]*3 + i[3]*5 + i[5]*7 + i[7]*11) % 32
+    c3 = sum(i) % 32
+    c4 = (c1*7 + c2*3 + c3*5 + 13) % 32
+    return [ALPHA[x] for x in (c1, c2, c3, c4)]
+
+import random
+p = ''.join(random.choice(ALPHA) for _ in range(8))
+key = 'CQP-{}-{}-{}'.format(p[:4], p[4:], ''.join(check([ALPHA.index(c) for c in p])))
+print(key)
+```
+
+Run it a few times, keep one as your own key, and use the rest as review/test keys. Keys generated by this snippet in the build workspace: `CQP-FX3D-U2MC-DNPH`, `CQP-WCEZ-92TR-EGJD`, `CQP-H36A-SRNM-XPUB`, `CQP-YGRC-G6RF-6ZDF` (rotate or ignore these in production — anyone reading this file can use them).
+
+**Honest limitation:** the check is client-side. Someone technical could bypass it. For a $14.99 tool that trade-off buys “no server, works offline forever, zero running cost” — worth stating plainly rather than pretending otherwise.
+
+---
+
+## Branding & Gumroad wiring
+
+1. Replace every `#GUMROAD_LINK` with your Gumroad product URL:
+   ```bash
+   # macOS
+   grep -rl '#GUMROAD_LINK' . | xargs sed -i '' 's|#GUMROAD_LINK|https://yourname.gumroad.com/l/cleanquote-pro|g'
+   # Linux
+   grep -rl '#GUMROAD_LINK' . | xargs sed -i 's|#GUMROAD_LINK|https://yourname.gumroad.com/l/cleanquote-pro|g'
+   ```
+   (The same constant also exists as `GUMROAD_URL` at the top of `app.js` if you prefer one place.)
+2. On Gumroad, create two products: **CleanQuote Pro — $14.99** and **CleanQuote Pro + Done-For-You Setup — $149**. Copy is in `LAUNCH_COPY.md`.
+3. Deliver the app as either (a) the deployed URL plus a license key in the receipt note, or (b) the zip of this folder plus the key. The key is what unlocks Pro.
+4. Optional: Gumroad can generate a unique license key per sale. Because the app checks a checksum offline, either hand out one shared key per product tier, or use Gumroad's key as the *proof* and keep the app key fixed — simplest is a single `CQP-…` key per tier, rotated every few months.
+
+---
+
+## Data, backup, privacy
+
+- All business settings, clients, quotes and the logo live in **IndexedDB** on the device. Nothing is sent anywhere; there is no backend, no analytics, no fonts or scripts from a CDN.
+- iOS Safari can purge site storage after ~7 days of not opening the site, which is exactly why this app does **not** store business data in `localStorage` alone, and why **Export backup (.json)** is one tap away in Settings.
+- `db.js` falls back to `localStorage` only if IndexedDB is blocked (private mode, locked-down browser) — it does not crash, and Settings shows which one is in use.
+- Import replaces everything on the device after a confirmation, then reloads. Export includes `settings`, `clients` and `quotes`.
+- The logo is resized to max 320 px and stored as a data URL, so it travels inside the backup file.
+
+---
+
+## Print / PDF
+
+- **Print / Save PDF** fills a print-only copy of the invoice, hides all app chrome via `@media print`, and calls the phone's print sheet. iOS: “Save as PDF”. Android Chrome: “Save as PDF” in the print dialog.
+- `@page { size: Letter; margin: 0.5in }` — one page for a normal job. The document title is set to `INV-1042 - Client Name` so the saved PDF is named sensibly.
+- `mockups/invoice-sample.pdf` is a real capture from this build.
+
+---
+
+## Verification (this build)
+
+Tested with Playwright (Chromium) against a local HTTP server — mobile 390×844 @3x, 320 px, and tablet 1024×1366.
+
+- **45/45 checks passed, 0 console errors, 0 page errors, 0 failed requests.**
+- Quote math verified against an independent implementation for 13 scenarios: all four service types, three conditions, add-ons, all four frequencies, the $99 minimum, and a 6 bed / 5 bath / 6,000 sq ft move-out with every add-on (`$1,009`).
+- Itemized lines re-added on every scenario to confirm they equal the headline total (no rounding drift).
+- Free mode: invoice and clients tabs locked, calculator fully usable, upgrade bar + Gumroad CTA present.
+- IndexedDB: branding, logo and 2 clients survive a reload; passing `?demo=pro` / a license key unlocks Pro.
+- Invoice: client selection, 8.25% tax, and total verified against the expected value ($372.38 for the mockup job).
+- Save to job history → mark Paid → “Collected” stat updates.
+- JSON export produces a valid backup (2 clients, 1 job); wipe → import restores both.
+- Invalid key rejected, valid key unlocks Pro; deactivating locks the Pro tabs again and brings the upgrade bar back.
+- Offline: with the service worker installed and the network cut, a reload still boots the app and shows the saved quote.
+- No horizontal overflow at 390 px or 320 px; print media hides app chrome.
+
+Screenshots: `mockups/01-quote-mobile.png`, `02-quote-card.png`, `03-invoice-mobile.png`, `04-invoice-preview.png`, `05-clients-mobile.png`, `06-tablet-overview.png`, `07-hero-4up.png` (four-panel listing hero), plus `invoice-sample.pdf`.
+
+---
+
+## Customizing
+
+- **Rates / add-ons** — in-app (Settings), no code needed.
+- **Colors** — `:root` block at the top of `styles.css` (`--emerald`, `--ink`, `--bg`).
+- **Labels** — `SERVICES`, `CONDITIONS`, `FREQUENCIES`, `ADDON_META` at the top of `app.js`.
+- **More services** — add an entry to `SERVICES` with a `mult`; the UI chips live in `index.html` (`#serviceGroup`).
+- **Cache busting on release** — bump `CACHE_VERSION` in `sw.js` so installed copies fetch the new files.
+
+## Known limits (v1)
+
+- Single device, no sync — that is the point (privacy + $0 running cost). Move data with backup/restore.
+- The PDF is produced through the browser print pipeline, not a PDF library: pixel-perfect, but pagination beyond ~25 line items is left to the browser.
+- No photo attachments or recurring-invoice automation yet; those are natural v2 additions.

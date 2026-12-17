@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CleanQuote Pro — instant, accurate cleaning quotes for solo house cleaners, maid services and Airbnb turnover cleaners. Itemized quotes, branded PDF invoices and a simple client CRM.">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CleanQuote Pro">
+<meta name="format-detection" content="telephone=no">
+<title>CleanQuote Pro — Instant Cleaning Quotes, Invoices &amp; Client CRM</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/>
+          <circle cx="12" cy="12" r="3.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>CleanQuote<span>Pro</span></strong>
+        <small>Quote. Invoice. Get paid.</small>
+      </span>
+    </div>
+    <button class="plan-badge" id="planBadge" type="button" data-goto="settings">Free plan</button>
+  </header>
+
+  <main class="views" id="views">
+
+    <!-- ============ TAB 1 : QUOTE ============ -->
+    <section class="view is-active" id="view-quote" data-view="quote" aria-label="Instant quote calculator">
+      <div class="view-head">
+        <h1>Instant Quote</h1>
+        <p class="sub">Price any cleaning job in about 20 seconds. No account needed.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Service type</h2>
+        </div>
+        <div class="seg seg-grid services" id="serviceGroup" role="radiogroup" aria-label="Service type">
+          <button type="button" class="seg-item is-on" data-service="standard" role="radio" aria-checked="true">
+            <span class="seg-t">Standard Clean</span><span class="seg-s">Recurring maintenance</span>
+          </button>
+          <button type="button" class="seg-item" data-service="deep" role="radio" aria-checked="false">
+            <span class="seg-t">Deep Clean</span><span class="seg-s">Top to bottom, first visit</span>
+          </button>
+          <button type="button" class="seg-item" data-service="move" role="radio" aria-checked="false">
+            <span class="seg-t">Move-In / Move-Out</span><span class="seg-s">Empty home, all details</span>
+          </button>
+          <button type="button" class="seg-item" data-service="airbnb" role="radio" aria-checked="false">
+            <span class="seg-t">Airbnb Turnover</span><span class="seg-s">Same-day guest change</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Home size</h2>
+          <span class="hint" id="sizeHint">3 bed · 2 bath · 1,800 sq ft</span>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Bedrooms</span>
+          <div class="chips" id="bedGroup" role="radiogroup" aria-label="Bedrooms">
+            <button type="button" class="chip" data-bed="1" role="radio" aria-checked="false">1</button>
+            <button type="button" class="chip" data-bed="2" role="radio" aria-checked="false">2</button>
+            <button type="button" class="chip is-on" data-bed="3" role="radio" aria-checked="true">3</button>
+            <button type="button" class="chip" data-bed="4" role="radio" aria-checked="false">4</button>
+            <button type="button" class="chip" data-bed="5" role="radio" aria-checked="false">5</button>
+            <button type="button" class="chip" data-bed="6" role="radio" aria-checked="false">6+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Bathrooms</span>
+          <div class="chips" id="bathGroup" role="radiogroup" aria-label="Bathrooms">
+            <button type="button" class="chip" data-bath="1" role="radio" aria-checked="false">1</button>
+            <button type="button" class="chip is-on" data-bath="2" role="radio" aria-checked="true">2</button>
+            <button type="button" class="chip" data-bath="3" role="radio" aria-checked="false">3</button>
+            <button type="button" class="chip" data-bath="4" role="radio" aria-checked="false">4</button>
+            <button type="button" class="chip" data-bath="5" role="radio" aria-checked="false">5+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="sqftRange">Approx. square feet</label>
+          <div class="sqft-row">
+            <input type="range" id="sqftRange" min="400" max="6000" step="50" value="1800" aria-label="Square feet slider">
+            <div class="sqft-num">
+              <input type="number" id="sqftInput" min="200" max="12000" step="50" value="1800" inputmode="numeric" aria-label="Square feet">
+              <span>sq ft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Condition</h2>
+          <span class="hint">How dirty is it right now?</span>
+        </div>
+        <div class="seg seg-3" id="conditionGroup" role="radiogroup" aria-label="Condition">
+          <button type="button" class="seg-item" data-condition="light" role="radio" aria-checked="false">
+            <span class="seg-t">Light</span><span class="seg-s">Well kept</span>
+          </button>
+          <button type="button" class="seg-item is-on" data-condition="average" role="radio" aria-checked="true">
+            <span class="seg-t">Average</span><span class="seg-s">Typical home</span>
+          </button>
+          <button type="button" class="seg-item" data-condition="heavy" role="radio" aria-checked="false">
+            <span class="seg-t">Heavy</span><span class="seg-s">Neglected</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Add-ons</h2>
+          <span class="hint" id="addonCount">None selected</span>
+        </div>
+        <div class="addons" id="addonList">
+          <button type="button" class="addon" data-addon="fridge" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Inside Fridge</span>
+            <span class="addon-price" data-price="fridge">+$35</span>
+          </button>
+          <button type="button" class="addon" data-addon="oven" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Inside Oven</span>
+            <span class="addon-price" data-price="oven">+$35</span>
+          </button>
+          <button type="button" class="addon" data-addon="windows" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Interior Windows</span>
+            <span class="addon-price" data-price="windows">+$45</span>
+          </button>
+          <button type="button" class="addon" data-addon="laundry" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Laundry Wash &amp; Fold</span>
+            <span class="addon-price" data-price="laundry">+$30</span>
+          </button>
+          <button type="button" class="addon" data-addon="pet" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Pet Hair Treatment</span>
+            <span class="addon-price" data-price="pet">+$25</span>
+          </button>
+          <button type="button" class="addon" data-addon="baseboards" aria-pressed="false">
+            <span class="addon-check" aria-hidden="true"></span>
+            <span class="addon-name">Baseboards &amp; Blinds</span>
+            <span class="addon-price" data-price="baseboards">+$40</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Frequency</h2>
+        </div>
+        <div class="seg seg-4" id="frequencyGroup" role="radiogroup" aria-label="Frequency">
+          <button type="button" class="seg-item is-on" data-frequency="one-time" role="radio" aria-checked="true">
+            <span class="seg-t">One-Time</span><span class="seg-s">No discount</span>
+          </button>
+          <button type="button" class="seg-item" data-frequency="weekly" role="radio" aria-checked="false">
+            <span class="seg-t">Weekly</span><span class="seg-s">−15%</span>
+          </button>
+          <button type="button" class="seg-item" data-frequency="biweekly" role="radio" aria-checked="false">
+            <span class="seg-t">Bi-Weekly</span><span class="seg-s">−10%</span>
+          </button>
+          <button type="button" class="seg-item" data-frequency="monthly" role="radio" aria-checked="false">
+            <span class="seg-t">Monthly</span><span class="seg-s">−5%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- rates -->
+      <details class="card rates" id="ratesCard">
+        <summary>
+          <span class="rates-sum">Your pricing</span>
+          <span class="hint">Tap to edit your own rates</span>
+        </summary>
+        <div class="rates-body">
+          <div class="rate-grid">
+            <label class="rate-field">Base visit fee ($)
+              <input type="number" id="rateBase" min="0" max="500" step="1" inputmode="decimal" value="35">
+            </label>
+            <label class="rate-field">Per bedroom ($)
+              <input type="number" id="rateBed" min="0" max="200" step="1" inputmode="decimal" value="15">
+            </label>
+            <label class="rate-field">Per bathroom ($)
+              <input type="number" id="rateBath" min="0" max="200" step="1" inputmode="decimal" value="20">
+            </label>
+            <label class="rate-field">Per sq ft ($)
+              <input type="number" id="rateSqft" min="0" max="2" step="0.01" inputmode="decimal" value="0.05">
+            </label>
+            <label class="rate-field">Minimum job ($)
+              <input type="number" id="rateMin" min="0" max="2000" step="5" inputmode="decimal" value="99">
+            </label>
+            <label class="rate-field">Your hourly target ($)
+              <input type="number" id="rateHourly" min="0" max="500" step="1" inputmode="decimal" value="45">
+            </label>
+          </div>
+          <p class="fine">These rates stay on your phone. Nothing is sent to a server.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetRates">Reset to recommended US rates</button>
+        </div>
+      </details>
+
+      <!-- quote card -->
+      <div class="quote-card" id="quoteCard" aria-live="polite">
+        <div class="qc-top">
+          <div>
+            <span class="qc-eyebrow" id="qcService">Standard Clean</span>
+            <div class="qc-total" id="qcTotal">$0</div>
+            <span class="qc-per" id="qcPer">one-time visit</span>
+          </div>
+          <div class="qc-meta">
+            <span class="qc-meta-row"><b id="qcHours">4.7</b> hrs est.</span>
+            <span class="qc-meta-row"><b id="qcRate">$0</b> /hr</span>
+          </div>
+        </div>
+        <ul class="qc-lines" id="qcLines"></ul>
+        <div class="qc-actions">
+          <button type="button" class="btn btn-primary" id="copyQuoteBtn">Copy text quote</button>
+          <button type="button" class="btn btn-outline" id="invoiceFromQuoteBtn">Make invoice</button>
+        </div>
+        <p class="qc-foot" id="qcFoot">SMS-ready. Paste it straight into a text message.</p>
+      </div>
+
+      <div class="upgrade-bar" id="upgradeBar">
+        <div class="ub-text">
+          <strong>Need branded PDF invoices &amp; a client CRM?</strong>
+          <span>Unlock Pro — $14.99 one-time, no subscription.</span>
+        </div>
+        <button type="button" class="btn btn-up" data-open-upgrade>Unlock Pro</button>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2 : INVOICE ============ -->
+    <section class="view" id="view-invoice" data-view="invoice" aria-label="Branded invoice and estimate">
+      <div class="view-head">
+        <h1 id="invoiceTitle">Invoice &amp; Estimate</h1>
+        <p class="sub">Turn the quote into a clean, branded PDF you can text or print.</p>
+      </div>
+
+      <div class="pro-gate" id="invoiceGate">
+        <div class="lock-card">
+          <span class="lock-ico" aria-hidden="true">🔒</span>
+          <h2>Pro feature</h2>
+          <p>Branded PDF invoices, estimates, payment instructions and a client CRM are part of Pro.</p>
+          <ul class="lock-list">
+            <li>Print / Save as PDF invoice with your logo</li>
+            <li>Invoice numbers, due dates, tax and notes</li>
+            <li>Client list with gate codes &amp; pet notes</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" data-open-upgrade>Unlock Pro — $14.99</button>
+          <a class="btn btn-link btn-block" href="#GUMROAD_LINK" target="_blank" rel="noopener" data-gumroad>Want us to set up your logo &amp; rates? $149</a>
+        </div>
+      </div>
+
+      <div class="pro-body" id="invoiceBody">
+        <div class="card">
+          <div class="card-head"><h2>Document</h2></div>
+          <div class="seg seg-2" id="docTypeGroup" role="radiogroup" aria-label="Document type">
+            <button type="button" class="seg-item is-on" data-doctype="invoice" role="radio" aria-checked="true"><span class="seg-t">Invoice</span></button>
+            <button type="button" class="seg-item" data-doctype="estimate" role="radio" aria-checked="false"><span class="seg-t">Estimate</span></button>
+          </div>
+          <div class="grid-2">
+            <label class="rate-field">Number <input type="text" id="docNumber" value="INV-1001"></label>
+            <label class="rate-field">Issue date <input type="date" id="docDate"></label>
+            <label class="rate-field">Due date <input type="date" id="docDue"></label>
+            <label class="rate-field">Tax % <input type="number" id="docTax" min="0" max="25" step="0.1" value="0" inputmode="decimal"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Bill to</h2><button type="button" class="btn btn-ghost btn-xs" id="clearClientBtn">Clear</button></div>
+          <label class="rate-field">Saved client
+            <select id="docClientSelect"><option value="">— One-time customer —</option></select>
+          </label>
+          <div class="grid-2">
+            <label class="rate-field">Name <input type="text" id="docClientName" placeholder="Jane Doe" autocomplete="name"></label>
+            <label class="rate-field">Phone <input type="tel" id="docClientPhone" placeholder="(512) 555-0143" autocomplete="tel"></label>
+          </div>
+          <label class="rate-field">Service address <input type="text" id="docClientAddress" placeholder="1204 Maple St, Austin, TX 78704" autocomplete="street-address"></label>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Line items</h2><span class="hint" id="invItemsHint">From your quote</span></div>
+          <ul class="qc-lines inv-lines" id="invLines"></ul>
+          <div class="stack">
+            <label class="rate-field">Notes <textarea id="docNotes" rows="3" placeholder="Keys returned to lockbox. Thank you!"></textarea></label>
+            <label class="rate-field">Payment instructions <textarea id="docPayment" rows="3" placeholder="Venmo @yourname · Zelle 512-555-0143"></textarea></label>
+          </div>
+          <div class="inv-actions">
+            <button type="button" class="btn btn-primary" id="printBtn">Print / Save PDF</button>
+            <button type="button" class="btn btn-outline" id="saveDocBtn">Save to job history</button>
+          </div>
+          <p class="fine">Print opens your phone's print sheet — choose “Save as PDF”, then text or email it.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Preview</h2></div>
+          <div class="paper-wrap"><div class="paper" id="invoicePreview"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3 : CLIENTS ============ -->
+    <section class="view" id="view-clients" data-view="clients" aria-label="Client CRM and job history">
+      <div class="view-head">
+        <h1>Clients &amp; Jobs</h1>
+        <p class="sub">Every client, gate code, pet note and paid invoice in one place.</p>
+      </div>
+
+      <div class="pro-gate" id="clientsGate">
+        <div class="lock-card">
+          <span class="lock-ico" aria-hidden="true">🔒</span>
+          <h2>Pro feature</h2>
+          <p>Save clients, keep gate and lockbox codes, pet notes and every quote or invoice you have sent.</p>
+          <button type="button" class="btn btn-primary btn-block" data-open-upgrade>Unlock Pro — $14.99</button>
+          <a class="btn btn-link btn-block" href="#GUMROAD_LINK" target="_blank" rel="noopener" data-gumroad>Get $149 done-for-you setup</a>
+        </div>
+      </div>
+
+      <div class="pro-body" id="clientsBody">
+        <div class="crm-stats" id="crmStats"></div>
+
+        <button type="button" class="btn btn-primary btn-block" id="addClientBtn">+ Add client</button>
+
+        <div class="card" id="clientFormCard" hidden>
+          <div class="card-head"><h2 id="clientFormTitle">New client</h2><button type="button" class="btn btn-ghost btn-xs" id="cancelClientBtn">Cancel</button></div>
+          <div class="grid-2">
+            <label class="rate-field">Name <input type="text" id="clName" placeholder="Maria Lopez" autocomplete="name"></label>
+            <label class="rate-field">Phone <input type="tel" id="clPhone" placeholder="(512) 555-0143" autocomplete="tel"></label>
+          </div>
+          <label class="rate-field">Address <input type="text" id="clAddress" placeholder="1204 Maple St, Austin, TX 78704"></label>
+          <div class="grid-2">
+            <label class="rate-field">Gate / lockbox code <input type="text" id="clGate" placeholder="Lockbox 4821"></label>
+            <label class="rate-field">Preferred frequency
+              <select id="clFreq">
+                <option value="one-time">One-time</option>
+                <option value="weekly">Weekly</option>
+                <option value="biweekly" selected>Bi-weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </label>
+          </div>
+          <label class="rate-field">Pet &amp; access notes <textarea id="clNotes" rows="2" placeholder="Friendly golden retriever, door code + garage. Do not use bleach on quartz."></textarea></label>
+          <button type="button" class="btn btn-primary btn-block" id="saveClientBtn">Save client</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="clientSearch" placeholder="Search clients, addresses, notes" aria-label="Search clients">
+        </div>
+
+        <div id="clientList" class="client-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4 : SETTINGS ============ -->
+    <section class="view" id="view-settings" data-view="settings" aria-label="Settings, backup and license">
+      <div class="view-head">
+        <h1>Settings</h1>
+        <p class="sub">Your business details, backup and license.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Business branding</h2><span class="hint">Shows on invoices</span></div>
+        <label class="rate-field">Business name <input type="text" id="bizName" placeholder="Spotless Home Cleaning" autocomplete="organization"></label>
+        <div class="grid-2">
+          <label class="rate-field">Phone <input type="tel" id="bizPhone" placeholder="(512) 555-0143" autocomplete="tel"></label>
+          <label class="rate-field">Email <input type="email" id="bizEmail" placeholder="you@yourbusiness.com" autocomplete="email"></label>
+        </div>
+        <label class="rate-field">Payment instructions <textarea id="bizPayment" rows="2" placeholder="Venmo @spotless · Zelle 512-555-0143 · Cash or check on site"></textarea></label>
+        <div class="logo-row">
+          <div class="logo-preview" id="logoPreview" aria-hidden="true">Logo</div>
+          <div class="logo-actions">
+            <label class="btn btn-outline btn-sm file-btn">Upload logo
+              <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="removeLogoBtn">Remove</button>
+          </div>
+        </div>
+        <p class="fine">Logo is stored on your device only (IndexedDB). Square PNG under 500 KB works best.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Add-on prices</h2><span class="hint">Your market, your pricing</span></div>
+        <div class="rate-grid">
+          <label class="rate-field">Inside fridge ($) <input type="number" id="addonFridge" min="0" max="300" step="1" value="35" inputmode="decimal"></label>
+          <label class="rate-field">Inside oven ($) <input type="number" id="addonOven" min="0" max="300" step="1" value="35" inputmode="decimal"></label>
+          <label class="rate-field">Interior windows ($) <input type="number" id="addonWindows" min="0" max="400" step="1" value="45" inputmode="decimal"></label>
+          <label class="rate-field">Laundry ($) <input type="number" id="addonLaundry" min="0" max="300" step="1" value="30" inputmode="decimal"></label>
+          <label class="rate-field">Pet hair ($) <input type="number" id="addonPet" min="0" max="300" step="1" value="25" inputmode="decimal"></label>
+          <label class="rate-field">Baseboards &amp; blinds ($) <input type="number" id="addonBaseboards" min="0" max="400" step="1" value="40" inputmode="decimal"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Pro license</h2><span class="hint" id="licenseState">Free plan</span></div>
+        <label class="rate-field">License key
+          <input type="text" id="licenseInput" placeholder="CQP-XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false">
+        </label>
+        <div class="row-btns">
+          <button type="button" class="btn btn-primary btn-sm" id="activateBtn">Activate</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="deactivateBtn">Deactivate</button>
+        </div>
+        <p class="fine">One-time $14.99. Works on this device, offline forever. <a href="#GUMROAD_LINK" target="_blank" rel="noopener" class="link" data-gumroad>Buy a key on Gumroad</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Backup &amp; restore</h2><span class="hint" id="storageState">IndexedDB</span></div>
+        <p class="fine">Phones can clear browser storage. Export a backup file and keep it in your email or cloud drive — it restores everything in one tap.</p>
+        <div class="row-btns">
+          <button type="button" class="btn btn-primary btn-sm" id="exportBtn">Export backup (.json)</button>
+          <label class="btn btn-outline btn-sm file-btn">Import backup
+            <input type="file" id="importInput" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <p class="fine" id="backupMeta">No backup yet.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Install &amp; about</h2></div>
+        <p class="fine"><b>iPhone:</b> Safari → Share → Add to Home Screen.<br><b>Android:</b> Chrome → ⋮ menu → Install app / Add to Home screen.</p>
+        <p class="fine">CleanQuote Pro v1.0 · Works offline · Your data never leaves this device.</p>
+        <button type="button" class="btn btn-ghost btn-sm btn-danger" id="wipeBtn">Erase all data on this device</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="Main navigation">
+    <button type="button" class="tab is-active" data-goto="quote" aria-current="page">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+      <span>Quote</span>
+    </button>
+    <button type="button" class="tab" data-goto="invoice">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      <span>Invoice</span>
+    </button>
+    <button type="button" class="tab" data-goto="clients">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/><path d="M16.5 5.5a3 3 0 0 1 0 5.6M18 19.8c0-2-.8-3.5-2-4.5"/></svg>
+      <span>Clients</span>
+    </button>
+    <button type="button" class="tab" data-goto="settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<!-- upgrade sheet -->
+<div class="sheet-wrap" id="upgradeSheet" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+    <button type="button" class="sheet-x" data-close-sheet aria-label="Close">✕</button>
+    <span class="sheet-eyebrow">CleanQuote Pro</span>
+    <h2 id="upgradeTitle">Unlock Pro — $14.99 one-time</h2>
+    <p class="sheet-sub">No subscription. No monthly fee. Yours forever on this device.</p>
+    <ul class="lock-list">
+      <li>Branded PDF invoices &amp; estimates with your logo</li>
+      <li>Invoice numbers, due dates, tax and payment instructions</li>
+      <li>Client CRM: gate codes, pet notes, job history, paid status</li>
+      <li>Full JSON backup &amp; restore</li>
+    </ul>
+    <a class="btn btn-primary btn-block" href="#GUMROAD_LINK" target="_blank" rel="noopener" data-gumroad>Buy on Gumroad — $14.99</a>
+    <button type="button" class="btn btn-outline btn-block" id="sheetEnterKey">I have a license key</button>
+    <a class="btn btn-link btn-block" href="#GUMROAD_LINK" target="_blank" rel="noopener" data-gumroad>Prefer it done for you? $149 custom setup</a>
+  </div>
+</div>
+
+<!-- confirm dialog -->
+<div class="sheet-wrap" id="confirmSheet" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p class="sheet-sub" id="confirmText"></p>
+    <div class="row-btns">
+      <button type="button" class="btn btn-primary btn-sm" id="confirmYes">Yes</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-sheet>Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
