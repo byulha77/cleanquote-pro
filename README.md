@@ -18,6 +18,8 @@ A mobile-first PWA. Open it on a phone, price a job in about 20 seconds, tap **C
 | `sw.js` | Service worker — offline caching of the app shell |
 | `icon-192.png`, `icon-512.png` | App icons (also used as maskable icon) |
 | `icon-180.png` | Apple touch icon (extra, used for “Add to Home Screen” on iOS) |
+| `og-image.png` | 1200×630 social share card (Open Graph / Twitter) |
+| `robots.txt`, `sitemap.xml` | Search engine crawl and sitemap for the GitHub Pages URL |
 | `mockups/` | Marketing screenshots + a sample printed invoice PDF |
 | `LAUNCH_COPY.md` | Gumroad, Etsy and Reddit/Facebook copy, ready to paste |
 
@@ -143,6 +145,17 @@ Tested with Playwright (Chromium) against a local HTTP server — mobile 390×84
 - No horizontal overflow at 390 px or 320 px; print media hides app chrome.
 
 Screenshots: `mockups/01-quote-mobile.png`, `02-quote-card.png`, `03-invoice-mobile.png`, `04-invoice-preview.png`, `05-clients-mobile.png`, `06-tablet-overview.png`, `07-hero-4up.png` (four-panel listing hero), plus `invoice-sample.pdf`.
+
+---
+
+## SEO & social sharing (v1.0.2)
+
+- **Title / description** target `house cleaning quote calculator`, `free cleaning estimate app` and `maid service invoice generator`.
+- **Open Graph + Twitter Card** (`og:title`, `og:description`, `og:image` = `og-image.png` 1200×630, `twitter:card=summary_large_image`) plus a canonical URL.
+- **Structured data** in `index.html`: `WebApplication` (free + $14.99 Pro offers) and `FAQPage` JSON-LD that mirrors the on-page FAQ text.
+- **On-page FAQ**: seven collapsed `<details>` items at the bottom of the Quote tab, below the calculator and upgrade bar, so the free tool stays above the fold on mobile.
+- `robots.txt` allows all crawlers and points to `sitemap.xml`. If you move to a custom domain, update the absolute URLs in `index.html`, `robots.txt`, `sitemap.xml` and `sw.js`.
+- Release checklist: bump `CACHE_VERSION` in `sw.js` on every change to the shell.
 
 ---
 

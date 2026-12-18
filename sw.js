@@ -1,6 +1,6 @@
 /* CleanQuote Pro — offline service worker
    Bump CACHE_VERSION on every release so clients pick up new files. */
-var CACHE_VERSION = 'cleanquote-v1.0.1';
+var CACHE_VERSION = 'cleanquote-v1.0.2';
 var ASSETS = [
   './',
   './index.html',

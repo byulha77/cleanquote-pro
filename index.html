@@ -3,13 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="CleanQuote Pro — instant, accurate cleaning quotes for solo house cleaners, maid services and Airbnb turnover cleaners. Itemized quotes, branded PDF invoices and a simple client CRM.">
+<title>House Cleaning Quote Calculator &amp; Free Estimate App | CleanQuote Pro</title>
+<meta name="description" content="Free house cleaning quote calculator: price any job in 20 seconds, make a branded PDF maid service invoice and save clients, gate codes and payments. No account.">
+<meta name="keywords" content="house cleaning quote calculator, free cleaning estimate app, maid service invoice generator, house cleaning invoice template, cleaning business quote app">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CleanQuote Pro">
 <meta name="format-detection" content="telephone=no">
-<title>CleanQuote Pro — Instant Cleaning Quotes, Invoices &amp; Client CRM</title>
+<link rel="canonical" href="https://byulha77.github.io/cleanquote-pro/">
+
+<!-- Open Graph / Facebook / iMessage -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleanQuote Pro">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://byulha77.github.io/cleanquote-pro/">
+<meta property="og:title" content="CleanQuote Pro — House Cleaning Quote Calculator &amp; Free Estimate App">
+<meta property="og:description" content="Price any house cleaning job in 20 seconds for free. Turn the quote into a branded PDF invoice and keep every client, gate code and payment in one offline app.">
+<meta property="og:image" content="https://byulha77.github.io/cleanquote-pro/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CleanQuote Pro — house cleaning quote calculator showing a $344 deep clean quote on a phone">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CleanQuote Pro — House Cleaning Quote Calculator &amp; Free Estimate App">
+<meta name="twitter:description" content="Price any house cleaning job in 20 seconds for free. Branded PDF invoices, client CRM and offline quotes for US cleaners and maid services.">
+<meta name="twitter:image" content="https://byulha77.github.io/cleanquote-pro/og-image.png">
+<meta name="twitter:image:alt" content="CleanQuote Pro — house cleaning quote calculator showing a $344 deep clean quote on a phone">
+
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -242,6 +266,63 @@
         </div>
         <button type="button" class="btn btn-up" data-open-upgrade>Unlock Pro</button>
       </div>
+
+      <!-- FAQ / how-to (below the free calculator, collapsed so it stays out of the way) -->
+      <section class="card faq" id="faq" aria-labelledby="faqTitle">
+        <div class="faq-head">
+          <h2 id="faqTitle">House cleaning quote calculator — FAQ</h2>
+          <p>A free cleaning estimate app for US house cleaners, maid services and Airbnb turnover cleaners. Tap a question to open it.</p>
+        </div>
+
+        <details class="faq-item">
+          <summary>How does this house cleaning quote calculator price a job?</summary>
+          <div class="faq-a">
+            <p>It starts from your own rates: by default a $35 base visit fee, $15 per bedroom, $20 per bathroom and $0.05 per square foot. CleanQuote Pro multiplies that by the service type (Standard 1×, Deep 1.35×, Move-In / Move-Out 1.55×, Airbnb turnover 1.15×) and the home's condition (Light 0.9×, Average 1×, Heavy 1.2×), adds any extras you pick, applies your recurring-clean discount (15% weekly, 10% bi-weekly, 5% monthly) and shows the total with estimated hours and your effective hourly rate. A minimum job price of $99 applies by default. Every number can be changed under “Your pricing”.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is this free cleaning estimate app really free?</summary>
+          <div class="faq-a">
+            <p>Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The optional Pro license is a one-time $14.99 with no subscription; it unlocks branded PDF invoices and estimates, the client CRM with job history, and JSON backup and restore.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I make a maid service invoice with my logo?</summary>
+          <div class="faq-a">
+            <p>Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates are part of Pro.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What should I charge for house cleaning?</summary>
+          <div class="faq-a">
+            <p>Use local market rates as a starting point, then check the effective hourly rate the calculator shows (total ÷ estimated hours) against your hourly target, $45/hour by default. The recommended US rates are only a starting point — edit the base fee, per-bedroom, per-bathroom, per-square-foot, add-on and minimum job prices to match your market, supplies and drive time.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between a standard, deep, move-out and Airbnb clean?</summary>
+          <div class="faq-a">
+            <p>A standard clean is recurring maintenance at 1× the base rate. A deep clean (1.35×) covers a first visit or a neglected home top to bottom. A move-in / move-out clean (1.55×) is for an empty home and includes all the details. An Airbnb turnover (1.15×) is a same-day guest-change clean.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do my quotes and client details leave my phone?</summary>
+          <div class="faq-a">
+            <p>No. Quotes, clients, gate and lockbox codes, pet notes and invoice history are stored only on your device (IndexedDB, with a localStorage fallback), never on a server. There is no account and no tracking. Export a JSON backup to keep a copy in your email or cloud drive, and import it to restore on another phone.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use CleanQuote Pro offline or install it as an app?</summary>
+          <div class="faq-a">
+            <p>Yes. Open the page once in Safari on iPhone or Chrome on Android, then choose Add to Home Screen (iPhone: Share → Add to Home Screen) or Install app (Android: ⋮ menu). It then opens full-screen and keeps working with no signal — handy when you are quoting in a driveway or at a turnover with no Wi-Fi.</p>
+          </div>
+        </details>
+      </section>
     </section>
 
     <!-- ============ TAB 2 : INVOICE ============ -->
@@ -495,6 +576,87 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printRoot" class="print-root" aria-hidden="true"></div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CleanQuote Pro",
+  "url": "https://byulha77.github.io/cleanquote-pro/",
+  "image": "https://byulha77.github.io/cleanquote-pro/og-image.png",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web app for iOS Safari and Android Chrome)",
+  "browserRequirements": "Requires JavaScript. Works offline after the first load.",
+  "description": "Free house cleaning quote calculator with branded PDF invoices and a client CRM for solo house cleaners, maid services and Airbnb turnover cleaners.",
+  "offers": [
+    {"@type": "Offer", "name": "Free plan", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "CleanQuote Pro license (one-time)", "price": "14.99", "priceCurrency": "USD"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this house cleaning quote calculator price a job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It starts from your own rates: by default a $35 base visit fee, $15 per bedroom, $20 per bathroom and $0.05 per square foot. CleanQuote Pro multiplies that by the service type (Standard 1×, Deep 1.35×, Move-In / Move-Out 1.55×, Airbnb turnover 1.15×) and the home's condition (Light 0.9×, Average 1×, Heavy 1.2×), adds any extras you pick, applies your recurring-clean discount (15% weekly, 10% bi-weekly, 5% monthly) and shows the total with estimated hours and your effective hourly rate. A minimum job price of $99 applies by default. Every number can be changed under “Your pricing”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this free cleaning estimate app really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The optional Pro license is a one-time $14.99 with no subscription; it unlocks branded PDF invoices and estimates, the client CRM with job history, and JSON backup and restore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make a maid service invoice with my logo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates are part of Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I charge for house cleaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use local market rates as a starting point, then check the effective hourly rate the calculator shows (total ÷ estimated hours) against your hourly target, $45/hour by default. The recommended US rates are only a starting point — edit the base fee, per-bedroom, per-bathroom, per-square-foot, add-on and minimum job prices to match your market, supplies and drive time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a standard, deep, move-out and Airbnb clean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard clean is recurring maintenance at 1× the base rate. A deep clean (1.35×) covers a first visit or a neglected home top to bottom. A move-in / move-out clean (1.55×) is for an empty home and includes all the details. An Airbnb turnover (1.15×) is a same-day guest-change clean."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my quotes and client details leave my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Quotes, clients, gate and lockbox codes, pet notes and invoice history are stored only on your device (IndexedDB, with a localStorage fallback), never on a server. There is no account and no tracking. Export a JSON backup to keep a copy in your email or cloud drive, and import it to restore on another phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use CleanQuote Pro offline or install it as an app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the page once in Safari on iPhone or Chrome on Android, then choose Add to Home Screen (iPhone: Share → Add to Home Screen) or Install app (Android: ⋮ menu). It then opens full-screen and keeps working with no signal — handy when you are quoting in a driveway or at a turnover with no Wi-Fi."
+      }
+    }
+  ]
+}
+</script>
 <script src="db.js"></script>
 <script src="app.js"></script>
 </body>
