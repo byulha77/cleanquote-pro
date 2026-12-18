@@ -133,18 +133,18 @@ Pro license keys are issued through Gumroad after purchase: your key (`CQP-XXXX-
 
 Tested with Playwright (Chromium) against a local HTTP server — mobile 390×844 @3x, 320 px, and tablet 1024×1366.
 
-- **45/45 checks passed, 0 console errors, 0 page errors, 0 failed requests.**
+- **v1.0.4 lock line: 64/64 checks passed, 0 console errors, 0 page errors.** Regression suite: 45/45 checks passed.
 - **Guide page (v1.0.3): 49/49 checks passed** — meta/OG/Twitter/canonical, JSON-LD (Article, BreadcrumbList, FAQPage matching visible FAQ), keyword counts, all CTAs → `../index.html`, anchor targets, copy-template button, print buttons, 390 / 320 / 1024 px overflow, app ⇄ guide navigation, SW cache `cleanquote-v1.0.3` with guide assets, offline app + offline guide loads, 0 console/page errors.
 - Free mode (v1.0.4 lock line): calculator and text quote unlimited; Invoice tab opens with a “CleanQuote Free” watermark and 5 PDF invoices per month; Clients tab caps at 3 clients; the 6th print opens the upgrade sheet; at 4th client the add button opens the upgrade sheet; JSON export opens the upgrade sheet. Pro license removes watermark + limits.
 - Quote math verified against an independent implementation for 13 scenarios: all four service types, three conditions, add-ons, all four frequencies, the $99 minimum, and a 6 bed / 5 bath / 6,000 sq ft move-out with every add-on (`$1,009`).
 - Itemized lines re-added on every scenario to confirm they equal the headline total (no rounding drift).
-- Free mode: invoice and clients tabs locked, calculator fully usable, upgrade bar + Gumroad CTA present.
-- (v1.0.3) Free mode was invoice + clients locked.
+- Free mode: upgrade bar + Gumroad CTA present on the Quote tab.
+- Free-plan counters: usage saved in `settings.usage` (IndexedDB), survives reload, resets when the calendar month changes; 6th print / 4th client open the upgrade sheet.
 - IndexedDB: branding, logo and 2 clients survive a reload; a valid license key unlocks Pro.
 - Invoice: client selection, 8.25% tax, and total verified against the expected value ($372.38 for the mockup job).
 - Save to job history → mark Paid → “Collected” stat updates.
 - JSON export produces a valid backup (2 clients, 1 job); wipe → import restores both.
-- Invalid key rejected, valid key unlocks Pro; deactivating locks the Pro tabs again and brings the upgrade bar back.
+- Invalid key rejected, valid key unlocks Pro; deactivating brings the watermark and free-plan limits back and shows the upgrade bar again.
 - Offline: with the service worker installed and the network cut, a reload still boots the app and shows the saved quote.
 - No horizontal overflow at 390 px or 320 px; print media hides app chrome.
 

@@ -288,8 +288,9 @@ for anyone picking a niche:
 2. The buyer is one person with a phone, not a committee. No procurement,
    no demo call.
 3. The product can be genuinely free at the top of the funnel. The calculator
-   is free forever; the paid part is the branded invoice + client list, which
-   only matters once you're already working.
+   is free forever; the free plan also lets you print a watermarked PDF invoice
+   (5 a month, 3 clients). The paid part ($14.99) removes the watermark and
+   unlocks unlimited invoices and clients — it matters once you're already working.
 4. It can run with zero infrastructure. Everything is on the device, so there's
    no server bill and no monthly churn to manage. One price, $14.99, done.
 
@@ -325,8 +326,10 @@ ready-to-send text quote.
 
 The calculator is free, no signup: [YOUR LINK]
 
-The paid part ($14.99 one-time) is the branded invoice + client list, in case
-you need invoices with your logo and gate codes in one place. No subscription.
+The paid part ($14.99 one-time) removes the CleanQuote watermark from invoices
+and gives you unlimited invoices and clients (gate codes, job history, JSON
+backup). The free plan still makes real PDF invoices — just watermarked, 5 a
+month and 3 clients. No subscription.
 ```
 
 ### 4e. DM to a cleaner who posted about pricing (one message, no follow-up spam)
