@@ -1,6 +1,6 @@
 /* CleanQuote Pro — offline service worker
    Bump CACHE_VERSION on every release so clients pick up new files. */
-var CACHE_VERSION = 'cleanquote-v1.0.2';
+var CACHE_VERSION = 'cleanquote-v1.0.3';
 var ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,9 @@ var ASSETS = [
   './db.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './guide/index.html',
+  './guide/guide.css'
 ];
 
 self.addEventListener('install', function (event) {
@@ -42,16 +44,22 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // App shell navigation: network first, cached shell when offline.
+  // Page navigations: network first; keep the matching shell cached for offline.
+  // The app shell is cached under ./index.html and the pricing guide under ./guide/index.html
+  // so a guide visit never overwrites the app shell (and vice versa).
   if (req.mode === 'navigate') {
+    var isGuide = /\/guide(\/|$|\/index\.html$)/.test(url.pathname);
+    var cacheKey = isGuide ? './guide/index.html' : './index.html';
     event.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE_VERSION).then(function (cache) { cache.put('./index.html', copy); });
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_VERSION).then(function (cache) { cache.put(cacheKey, copy); });
+        }
         return res;
       }).catch(function () {
-        return caches.match('./index.html').then(function (hit) {
-          return hit || caches.match('./');
+        return caches.match(cacheKey).then(function (hit) {
+          return hit || caches.match('./index.html');
         });
       })
     );

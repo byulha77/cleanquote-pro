@@ -19,7 +19,8 @@ A mobile-first PWA. Open it on a phone, price a job in about 20 seconds, tap **C
 | `icon-192.png`, `icon-512.png` | App icons (also used as maskable icon) |
 | `icon-180.png` | Apple touch icon (extra, used for “Add to Home Screen” on iOS) |
 | `og-image.png` | 1200×630 social share card (Open Graph / Twitter) |
-| `robots.txt`, `sitemap.xml` | Search engine crawl and sitemap for the GitHub Pages URL |
+| `robots.txt`, `sitemap.xml` | Search engine crawl and sitemap for the GitHub Pages URL (app + pricing guide) |
+| `guide/index.html`, `guide/guide.css` | SEO pricing guide: *How Much to Charge for House Cleaning* — 2026 rates, multipliers, $45–$60/hr examples, free cleaning invoice template, FAQ + Article/Breadcrumb/FAQPage JSON-LD |
 | `mockups/` | Marketing screenshots + a sample printed invoice PDF |
 | `LAUNCH_COPY.md` | Gumroad, Etsy and Reddit/Facebook copy, ready to paste |
 
@@ -133,6 +134,7 @@ Pro license keys are issued through Gumroad after purchase: your key (`CQP-XXXX-
 Tested with Playwright (Chromium) against a local HTTP server — mobile 390×844 @3x, 320 px, and tablet 1024×1366.
 
 - **45/45 checks passed, 0 console errors, 0 page errors, 0 failed requests.**
+- **Guide page (v1.0.3): 49/49 checks passed** — meta/OG/Twitter/canonical, JSON-LD (Article, BreadcrumbList, FAQPage matching visible FAQ), keyword counts, all CTAs → `../index.html`, anchor targets, copy-template button, print buttons, 390 / 320 / 1024 px overflow, app ⇄ guide navigation, SW cache `cleanquote-v1.0.3` with guide assets, offline app + offline guide loads, 0 console/page errors.
 - Quote math verified against an independent implementation for 13 scenarios: all four service types, three conditions, add-ons, all four frequencies, the $99 minimum, and a 6 bed / 5 bath / 6,000 sq ft move-out with every add-on (`$1,009`).
 - Itemized lines re-added on every scenario to confirm they equal the headline total (no rounding drift).
 - Free mode: invoice and clients tabs locked, calculator fully usable, upgrade bar + Gumroad CTA present.
@@ -148,7 +150,14 @@ Screenshots: `mockups/01-quote-mobile.png`, `02-quote-card.png`, `03-invoice-mob
 
 ---
 
-## SEO & social sharing (v1.0.2)
+## SEO content: house cleaning pricing guide (v1.0.3)
+
+- **`guide/index.html`** (live at `https://byulha77.github.io/cleanquote-pro/guide/`) targets `how much to charge for house cleaning`, `house cleaning pricing guide` and `free cleaning invoice template`.
+- Content: quick answer, 2026 market rates (Angi, Thumbtack, HomeAdvisor, Jobber — cited with links), the CleanQuote recommended rate card and add-on prices, deep / move-out / Airbnb and condition multipliers, recurring discounts, worked $/hr examples (including the $344 → $53.75/hr deep clean), a copy-paste text invoice template, a printable blank invoice (print stylesheet), FAQ, and Article + BreadcrumbList + FAQPage JSON-LD.
+- Every CTA reads **“Try our Free Cleaning Quote Calculator →”** and links to `../index.html`. The app links back from the Quote tab (FAQ heading link + promo card under the FAQ).
+- `sitemap.xml` lists both `/` and `/guide/`. `sw.js` `cleanquote-v1.0.3` pre-caches the guide and keeps the app shell and guide cache keys separate during navigation, so a guide visit can never overwrite the cached app shell.
+
+## SEO & social sharing (v1.0.2 / v1.0.3)
 
 - **Title / description** target `house cleaning quote calculator`, `free cleaning estimate app` and `maid service invoice generator`.
 - **Open Graph + Twitter Card** (`og:title`, `og:description`, `og:image` = `og-image.png` 1200×630, `twitter:card=summary_large_image`) plus a canonical URL.
