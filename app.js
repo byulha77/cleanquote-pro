@@ -60,6 +60,11 @@
   var LICENSE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var DEMO_PARAM = 'pro';
 
+  /* free plan limits (v1.0.4 lock line) */
+  var FREE_CLIENT_LIMIT = 3;
+  var FREE_MONTHLY_INVOICE_LIMIT = 5;
+  var WATERMARK_TEXT = 'CleanQuote Free';
+
   /* ---------------- state ---------------- */
   var settings = null;
   var clients = [];
@@ -129,6 +134,7 @@
       invoiceSeq: 1001,
       license: '',
       licenseKind: '',
+      usage: { month: '', invoices: 0 },
       quote: defaultQuote(),
       lastBackup: '',
       version: 1
@@ -155,6 +161,8 @@
     out.addons = Object.assign({}, DEFAULT_ADDONS, raw.addons || {});
     out.quote = Object.assign(defaultQuote(), raw.quote || {});
     out.invoiceSeq = parseInt(raw.invoiceSeq, 10) || 1001;
+    var rawUsage = raw.usage && typeof raw.usage === 'object' ? raw.usage : {};
+    out.usage = { month: String(rawUsage.month || ''), invoices: Math.max(0, parseInt(rawUsage.invoices, 10) || 0) };
     // keep numeric fields numeric
     Object.keys(DEFAULT_RATES).forEach(function (k) { out.rates[k] = num(out.rates[k], DEFAULT_RATES[k]); });
     Object.keys(DEFAULT_ADDONS).forEach(function (k) { out.addons[k] = num(out.addons[k], DEFAULT_ADDONS[k]); });
@@ -276,6 +284,58 @@
     var state = $('licenseState');
     if (state) state.textContent = isPro ? (isDemo ? 'Demo license' : 'Active — lifetime') : 'Free plan';
     $('upgradeBar').hidden = isPro;
+    updateFreePlanUI();
+  }
+
+  /* ---------------- free plan limits ---------------- */
+  function monthKey() {
+    var d = new Date();
+    var m = d.getMonth() + 1;
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m);
+  }
+
+  function freeInvoiceUsage() {
+    var u = settings.usage || {};
+    if (u.month !== monthKey()) return { month: monthKey(), invoices: 0 };
+    return { month: u.month, invoices: Math.max(0, parseInt(u.invoices, 10) || 0) };
+  }
+
+  function freeInvoicesLeft() {
+    if (isPro) return Infinity;
+    return Math.max(0, FREE_MONTHLY_INVOICE_LIMIT - freeInvoiceUsage().invoices);
+  }
+
+  function countFreeInvoice() {
+    var u = freeInvoiceUsage();
+    settings.usage = { month: u.month, invoices: u.invoices + 1 };
+    persistNow();
+  }
+
+  function clientsFullForFree() {
+    return !isPro && clients.length >= FREE_CLIENT_LIMIT;
+  }
+
+  function updateFreePlanUI() {
+    var invNote = $('invoiceFreeNote');
+    if (invNote) {
+      if (isPro) {
+        invNote.textContent = '';
+      } else {
+        var left = freeInvoicesLeft();
+        invNote.textContent = left > 0
+          ? 'Free plan · ' + left + ' of ' + FREE_MONTHLY_INVOICE_LIMIT + ' PDF invoices left this month · Watermark on every PDF'
+          : 'Free plan · ' + FREE_MONTHLY_INVOICE_LIMIT + ' of ' + FREE_MONTHLY_INVOICE_LIMIT + ' PDF invoices used this month — resets next month';
+      }
+    }
+    var clNote = $('clientsFreeNote');
+    if (clNote) {
+      if (isPro) {
+        clNote.textContent = '';
+      } else {
+        clNote.textContent = 'Free plan · ' + clients.length + ' of ' + FREE_CLIENT_LIMIT + ' clients used' +
+          (clients.length >= FREE_CLIENT_LIMIT ? ' — client limit reached' : '');
+      }
+    }
   }
 
   /* ---------------- tab 1 : quote UI ---------------- */
@@ -507,6 +567,8 @@
     var meta = [s.phone, s.email].filter(Boolean).join(' · ');
     var logo = s.logo ? '<img class="p-logo" src="' + s.logo + '" alt="">' : '';
     var kind = d.type === 'estimate' ? 'ESTIMATE' : 'INVOICE';
+    var watermark = isPro ? '' :
+      '<div class="p-watermark" aria-hidden="true"><span>' + WATERMARK_TEXT + '</span><span>' + WATERMARK_TEXT + '</span><span>' + WATERMARK_TEXT + '</span></div>';
 
     var rows = '';
     d.snapshot.lines.forEach(function (l) {
@@ -523,7 +585,8 @@
     }
     totals += '<div class="p-trow grand"><span>Total due</span><span>' + money(t.grand) + '</span></div>';
 
-    return '' +
+    return watermark +
+      '' +
       '<div class="p-head">' +
         '<div class="p-brand">' + logo +
           '<div><div class="p-biz-name">' + esc(biz) + '</div>' +
@@ -577,6 +640,7 @@
     html += '<li class="is-total"><span class="ln">Total</span><span class="amt">' + money(t.grand) + '</span></li>';
     $('invLines').innerHTML = html;
     $('invoicePreview').innerHTML = buildInvoiceHTML(doc);
+    updateFreePlanUI();
   }
 
   function renderInvoice() {
@@ -588,6 +652,12 @@
 
   function printInvoice() {
     ensureDoc();
+    if (!isPro && freeInvoiceUsage().invoices >= FREE_MONTHLY_INVOICE_LIMIT) {
+      toast('Free plan: 5 invoices this month used — upgrade to Pro for unlimited');
+      openUpgrade();
+      updateFreePlanUI();
+      return;
+    }
     $('printRoot').innerHTML = '<div class="paper">' + buildInvoiceHTML(doc) + '</div>';
     var prevTitle = document.title;
     document.title = [doc.number, doc.clientName || (settings.businessName || 'CleanQuote Pro')].filter(Boolean).join(' - ');
@@ -596,6 +666,10 @@
       window.removeEventListener('afterprint', restore);
     };
     window.addEventListener('afterprint', restore);
+    if (!isPro) {
+      countFreeInvoice();
+      updateFreePlanUI();
+    }
     window.print();
     setTimeout(restore, 5000);
   }
@@ -689,9 +763,15 @@
       '</div>';
     });
     $('clientList').innerHTML = html;
+    updateFreePlanUI();
   }
 
   function openClientForm(client) {
+    if (!client && clientsFullForFree()) {
+      toast('Free plan includes up to ' + FREE_CLIENT_LIMIT + ' clients — upgrade to Pro for unlimited');
+      openUpgrade();
+      return;
+    }
     editingClientId = client ? client.id : null;
     $('clientFormTitle').textContent = client ? 'Edit client' : 'New client';
     $('clName').value = client ? client.name || '' : '';
@@ -713,6 +793,12 @@
   function saveClientFromForm() {
     var name = $('clName').value.trim();
     if (!name) { toast('Add a client name first'); $('clName').focus(); return; }
+    if (clientsFullForFree() && !(editingClientId && clientById(editingClientId))) {
+      closeClientForm();
+      toast('Free plan includes up to ' + FREE_CLIENT_LIMIT + ' clients — upgrade to Pro for unlimited');
+      openUpgrade();
+      return;
+    }
     var rec;
     if (editingClientId && clientById(editingClientId)) {
       rec = clientById(editingClientId);
@@ -876,8 +962,8 @@
       t.classList.toggle('is-active', on);
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
-    if (name === 'invoice' && isPro) renderInvoice();
-    if (name === 'clients' && isPro) renderClients();
+    if (name === 'invoice') renderInvoice();
+    if (name === 'clients') renderClients();
     if (name === 'settings') syncSettingsInputs();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -915,6 +1001,7 @@
 
     // auto-attach a client record so the job is not orphaned
     var createdClient = false;
+    var clientLimitHit = false;
     if (!rec.clientId && rec.clientName) {
       var match = null;
       for (var k = 0; k < clients.length; k++) {
@@ -922,6 +1009,9 @@
       }
       if (match) {
         rec.clientId = match.id;
+      } else if (clientsFullForFree()) {
+        rec.clientId = '';
+        clientLimitHit = true;
       } else {
         var newCl = {
           id: uid('cl'),
@@ -943,7 +1033,8 @@
     if (!existing) jobs.push(rec);
     DB.put('quotes', rec);
     renderInvoice();
-    toast('Saved to job history' + (createdClient ? ' · client added' : ''));
+    toast('Saved to job history' + (createdClient ? ' · client added' : '') +
+      (clientLimitHit ? ' · Free plan keeps up to ' + FREE_CLIENT_LIMIT + ' clients' : ''));
   }
 
   /* ---------------- init ---------------- */
@@ -1047,7 +1138,6 @@
     // quote actions
     $('copyQuoteBtn').addEventListener('click', function () { copyText(buildTextQuote()); });
     $('invoiceFromQuoteBtn').addEventListener('click', function () {
-      if (!isPro) { openUpgrade(); return; }
       doc = newDocFromQuote('invoice');
       if (activeClientId) applyClientToDoc(activeClientId);
       setTab('invoice');
@@ -1103,7 +1193,14 @@
     $('saveDocBtn').addEventListener('click', saveDocToHistory);
 
     // clients
-    $('addClientBtn').addEventListener('click', function () { openClientForm(null); });
+    $('addClientBtn').addEventListener('click', function () {
+      if (clientsFullForFree()) {
+        toast('Free plan includes up to ' + FREE_CLIENT_LIMIT + ' clients — upgrade to Pro for unlimited');
+        openUpgrade();
+        return;
+      }
+      openClientForm(null);
+    });
     $('cancelClientBtn').addEventListener('click', closeClientForm);
     $('saveClientBtn').addEventListener('click', saveClientFromForm);
     $('clientSearch').addEventListener('input', function () {
@@ -1201,7 +1298,7 @@
       setTab('invoice');
     });
     $('deactivateBtn').addEventListener('click', function () {
-      askConfirm('Deactivate Pro on this device? Your data stays; Pro screens lock again.', function () {
+      askConfirm('Deactivate Pro on this device? Your data stays; the watermark and free-plan limits come back.', function () {
         settings.license = '';
         settings.licenseKind = '';
         persistNow();
@@ -1213,9 +1310,22 @@
       });
     });
 
-    // backup
-    $('exportBtn').addEventListener('click', exportBackup);
+    // backup (Pro) — free plan keeps data on the device only
+    $('exportBtn').addEventListener('click', function () {
+      if (!isPro) {
+        toast('JSON backup & restore is part of Pro');
+        openUpgrade();
+        return;
+      }
+      exportBackup();
+    });
     $('importInput').addEventListener('change', function () {
+      if (!isPro) {
+        toast('JSON backup & restore is part of Pro');
+        openUpgrade();
+        this.value = '';
+        return;
+      }
       var f = this.files && this.files[0];
       if (f) importBackup(f);
       this.value = '';
@@ -1274,8 +1384,10 @@
       syncQuoteControls();
       renderQuote();
       syncSettingsInputs();
-      if (isPro) { renderClients(); ensureDoc(); renderInvoice(); }
+      renderClients();
+      if (isPro) { ensureDoc(); renderInvoice(); }
       else { $('upgradeBar').hidden = false; }
+      updateFreePlanUI();
 
       // first-run nudge
       if (!settings.businessName) {

@@ -569,7 +569,18 @@ body.is-pro .pro-gate,
 .lock-card .btn + .btn{margin-top:6px;}
 
 body.is-pro .pro-gate{display:none;}
-body:not(.is-pro) .pro-body{display:none;}
+
+/* ---------- free plan banner (v1.0.4 lock line) ---------- */
+.free-banner{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 12px;padding:11px 13px;
+  background:linear-gradient(135deg,#ecfdf5,#ffffff);
+  border:1.5px solid var(--emerald-b);border-radius:14px;
+  box-shadow:var(--shadow-sm);
+}
+.free-banner .fb-text{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;line-height:1.4;color:#0f766e;}
+body.is-pro .free-banner{display:none;}
+body.is-pro .free-hint{display:none;}
 
 /* ---------- invoice / paper ---------- */
 .inv-lines{margin-top:0;padding-top:0;border-top:0;color:var(--body);}
@@ -629,6 +640,20 @@ body:not(.is-pro) .pro-body{display:none;}
 .paper .p-notes p{margin:0 0 6px;font-size:8px;color:#475569;line-height:1.5;overflow-wrap:anywhere;}
 .paper .p-thanks{margin-top:10px;font-size:9px;font-weight:750;color:#047857;text-align:center;}
 .paper .p-parties{font-size:8px;color:#94a3b8;}
+
+/* free-plan watermark on the invoice (v1.0.4) */
+.paper{position:relative;overflow:hidden;}
+.paper .p-watermark{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-around;align-items:center;
+  transform:rotate(-28deg) scale(1.7);
+  opacity:.12;
+}
+.paper .p-watermark span{
+  font-size:22px;font-weight:900;letter-spacing:2px;white-space:nowrap;
+  color:#0f172a;text-transform:uppercase;
+}
+.paper > *:not(.p-watermark){position:relative;z-index:2;}
 
 /* ---------- clients ---------- */
 .crm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
@@ -800,6 +825,8 @@ body:not(.is-pro) .pro-body{display:none;}
   .print-root .paper .p-notes p{font-size:8.5pt;}
   .print-root .paper .p-thanks{font-size:10pt;}
   .print-root .paper .p-parties{font-size:8pt;}
+  .print-root .paper .p-watermark{opacity:.12;}
+  .print-root .paper .p-watermark span{font-size:30pt;}
 }
 
 /* ---------- larger screens ---------- */

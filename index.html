@@ -261,8 +261,8 @@
 
       <div class="upgrade-bar" id="upgradeBar">
         <div class="ub-text">
-          <strong>Need branded PDF invoices &amp; a client CRM?</strong>
-          <span>Unlock Pro — $14.99 one-time, no subscription.</span>
+          <strong>Remove the watermark — Pro $14.99 one-time</strong>
+          <span>Unlimited PDF invoices &amp; clients, no watermark, JSON backup. No subscription.</span>
         </div>
         <button type="button" class="btn btn-up" data-open-upgrade>Unlock Pro</button>
       </div>
@@ -285,14 +285,14 @@
         <details class="faq-item">
           <summary>Is this free cleaning estimate app really free?</summary>
           <div class="faq-a">
-            <p>Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The optional Pro license is a one-time $14.99 with no subscription; it unlocks branded PDF invoices and estimates, the client CRM with job history, and JSON backup and restore.</p>
+            <p>Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The free plan also makes PDF invoices and estimates — with a short CleanQuote watermark, up to 5 PDF invoices a month and up to 3 saved clients. The optional Pro license is a one-time $14.99 with no subscription: it removes the watermark and unlocks unlimited invoices, unlimited clients with job history, and JSON backup and restore.</p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>How do I make a maid service invoice with my logo?</summary>
           <div class="faq-a">
-            <p>Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates are part of Pro.</p>
+            <p>Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates work on the free plan too (with a short CleanQuote watermark and a 5-a-month limit); Pro removes the watermark and the monthly limit.</p>
           </div>
         </details>
 
@@ -342,19 +342,9 @@
         <p class="sub">Turn the quote into a clean, branded PDF you can text or print.</p>
       </div>
 
-      <div class="pro-gate" id="invoiceGate">
-        <div class="lock-card">
-          <span class="lock-ico" aria-hidden="true">🔒</span>
-          <h2>Pro feature</h2>
-          <p>Branded PDF invoices, estimates, payment instructions and a client CRM are part of Pro.</p>
-          <ul class="lock-list">
-            <li>Print / Save as PDF invoice with your logo</li>
-            <li>Invoice numbers, due dates, tax and notes</li>
-            <li>Client list with gate codes &amp; pet notes</li>
-          </ul>
-          <button type="button" class="btn btn-primary btn-block" data-open-upgrade>Unlock Pro — $14.99</button>
-          <a class="btn btn-link btn-block" href="https://wnstn37.gumroad.com/l/cleanquote-pro-setup" target="_blank" rel="noopener" data-gumroad>Want us to set up your logo &amp; rates? $149</a>
-        </div>
+      <div class="free-banner" id="invoiceFreeBanner">
+        <span class="fb-text" id="invoiceFreeNote">Free plan · 5 of 5 PDF invoices left this month · Watermark on every PDF</span>
+        <button type="button" class="btn btn-up btn-xs" data-open-upgrade>Remove watermark — $14.99</button>
       </div>
 
       <div class="pro-body" id="invoiceBody">
@@ -412,14 +402,9 @@
         <p class="sub">Every client, gate code, pet note and paid invoice in one place.</p>
       </div>
 
-      <div class="pro-gate" id="clientsGate">
-        <div class="lock-card">
-          <span class="lock-ico" aria-hidden="true">🔒</span>
-          <h2>Pro feature</h2>
-          <p>Save clients, keep gate and lockbox codes, pet notes and every quote or invoice you have sent.</p>
-          <button type="button" class="btn btn-primary btn-block" data-open-upgrade>Unlock Pro — $14.99</button>
-          <a class="btn btn-link btn-block" href="https://wnstn37.gumroad.com/l/cleanquote-pro-setup" target="_blank" rel="noopener" data-gumroad>Get $149 done-for-you setup</a>
-        </div>
+      <div class="free-banner" id="clientsFreeBanner">
+        <span class="fb-text" id="clientsFreeNote">Free plan · 0 of 3 clients used</span>
+        <button type="button" class="btn btn-up btn-xs" data-open-upgrade>Unlock unlimited — $14.99</button>
       </div>
 
       <div class="pro-body" id="clientsBody">
@@ -511,6 +496,7 @@
       <div class="card">
         <div class="card-head"><h2>Backup &amp; restore</h2><span class="hint" id="storageState">IndexedDB</span></div>
         <p class="fine">Phones can clear browser storage. Export a backup file and keep it in your email or cloud drive — it restores everything in one tap.</p>
+        <p class="fine free-hint" id="backupFreeNote"><b>Pro feature:</b> JSON backup &amp; restore. On the free plan your data stays on this device.</p>
         <div class="row-btns">
           <button type="button" class="btn btn-primary btn-sm" id="exportBtn">Export backup (.json)</button>
           <label class="btn btn-outline btn-sm file-btn">Import backup
@@ -523,7 +509,7 @@
       <div class="card">
         <div class="card-head"><h2>Install &amp; about</h2></div>
         <p class="fine"><b>iPhone:</b> Safari → Share → Add to Home Screen.<br><b>Android:</b> Chrome → ⋮ menu → Install app / Add to Home screen.</p>
-        <p class="fine">CleanQuote Pro v1.0 · Works offline · Your data never leaves this device.</p>
+        <p class="fine">CleanQuote Pro v1.1 · Works offline · Your data never leaves this device.</p>
         <button type="button" class="btn btn-ghost btn-sm btn-danger" id="wipeBtn">Erase all data on this device</button>
       </div>
     </section>
@@ -559,10 +545,10 @@
     <h2 id="upgradeTitle">Unlock Pro — $14.99 one-time</h2>
     <p class="sheet-sub">No subscription. No monthly fee. Yours forever on this device.</p>
     <ul class="lock-list">
-      <li>Branded PDF invoices &amp; estimates with your logo</li>
-      <li>Invoice numbers, due dates, tax and payment instructions</li>
-      <li>Client CRM: gate codes, pet notes, job history, paid status</li>
-      <li>Full JSON backup &amp; restore</li>
+      <li>No “CleanQuote Free” watermark on PDF invoices &amp; estimates</li>
+      <li>Unlimited invoices &amp; estimates (free: 5 a month)</li>
+      <li>Unlimited clients with gate codes, pet notes &amp; job history (free: 3 clients)</li>
+      <li>JSON backup &amp; restore</li>
     </ul>
     <a class="btn btn-primary btn-block" href="https://wnstn37.gumroad.com/l/cleanquote-pro" target="_blank" rel="noopener" data-gumroad>Buy on Gumroad — $14.99</a>
     <button type="button" class="btn btn-outline btn-block" id="sheetEnterKey">I have a license key</button>
@@ -621,7 +607,7 @@
       "name": "Is this free cleaning estimate app really free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The optional Pro license is a one-time $14.99 with no subscription; it unlocks branded PDF invoices and estimates, the client CRM with job history, and JSON backup and restore."
+        "text": "Yes. The quote calculator, itemized breakdown and copy-as-text quote cost nothing and need no account or sign-up. The free plan also makes PDF invoices and estimates — with a short CleanQuote watermark, up to 5 PDF invoices a month and up to 3 saved clients. The optional Pro license is a one-time $14.99 with no subscription: it removes the watermark and unlocks unlimited invoices, unlimited clients with job history, and JSON backup and restore."
       }
     },
     {
@@ -629,7 +615,7 @@
       "name": "How do I make a maid service invoice with my logo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates are part of Pro."
+        "text": "Build the quote, tap Make invoice, then add your business name, phone, email, logo and payment instructions (Venmo, Zelle, cash or check) in Settings. Set the invoice or estimate number, issue date, due date and tax, pick a saved client or type a one-time customer, then tap Print / Save PDF. Your phone's print sheet opens — choose Save as PDF to text or email the invoice. Invoices and estimates work on the free plan too (with a short CleanQuote watermark and a 5-a-month limit); Pro removes the watermark and the monthly limit."
       }
     },
     {
